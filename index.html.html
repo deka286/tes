@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ITII Monitoring System – Volvo Parts</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ─── RESET & BASE ─────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1B2A4A;--navy-light:#243860;--navy-dark:#111d33;
+  --blue:#1E40AF;--blue-mid:#2563EB;--blue-light:#3B82F6;--blue-pale:#DBEAFE;--blue-xpale:#EFF6FF;
+  --teal:#0F766E;--teal-light:#14B8A6;--teal-pale:#CCFBF1;
+  --green:#15803D;--green-light:#22C55E;--green-pale:#DCFCE7;
+  --amber:#B45309;--amber-light:#F59E0B;--amber-pale:#FEF3C7;
+  --red:#B91C1C;--red-light:#EF4444;--red-pale:#FEE2E2;
+  --slate:#475569;--slate-light:#64748B;--slate-pale:#94A3B8;
+  --gray-50:#F8FAFC;--gray-100:#F1F5F9;--gray-200:#E2E8F0;
+  --gray-300:#CBD5E1;--gray-700:#334155;--gray-900:#0F172A;
+  --white:#fff;
+  --radius:10px;--radius-lg:16px;--radius-xl:22px;
+  --shadow:0 2px 12px rgba(27,42,74,.10);
+  --shadow-md:0 6px 24px rgba(27,42,74,.14);
+  --shadow-lg:0 16px 48px rgba(27,42,74,.18);
+  --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+  --sidebar:240px;--topbar:60px;
+}
+html,body{height:100%;font-family:var(--font);background:var(--gray-50);color:var(--gray-900);font-size:14px;line-height:1.5}
+
+/* ─── LAYOUT ───────────────────────────────────────────────────── */
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{
+  width:var(--sidebar);flex-shrink:0;background:var(--navy);
+  display:flex;flex-direction:column;
+  box-shadow:4px 0 24px rgba(0,0,0,.18);
+  z-index:10;transition:width .3s ease;overflow:hidden;
+}
+.sidebar-logo{
+  padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.logo-mark{
+  display:flex;align-items:center;gap:10px;
+  font-size:15px;font-weight:700;color:var(--white);letter-spacing:-.3px;
+}
+.logo-icon{
+  width:34px;height:34px;background:var(--blue-mid);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+}
+.logo-sub{font-size:10px;color:var(--slate-pale);font-weight:400;margin-top:1px;letter-spacing:.3px}
+
+.nav{flex:1;padding:10px 0;overflow-y:auto}
+.nav-group-label{
+  font-size:10px;font-weight:600;letter-spacing:.8px;color:var(--slate-pale);
+  padding:14px 20px 4px;text-transform:uppercase;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 20px;cursor:pointer;color:rgba(255,255,255,.6);
+  font-size:13px;font-weight:500;border-radius:0;
+  transition:all .18s ease;position:relative;
+  border-left:3px solid transparent;
+}
+.nav-item:hover{background:rgba(255,255,255,.06);color:var(--white)}
+.nav-item.active{
+  background:rgba(59,130,246,.18);color:var(--white);
+  border-left-color:var(--blue-light);
+}
+.nav-item .icon{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.nav-badge{
+  margin-left:auto;background:var(--red-light);color:var(--white);
+  font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;
+}
+
+.sidebar-footer{
+  padding:16px 20px;border-top:1px solid rgba(255,255,255,.08);
+  font-size:11px;color:var(--slate-pale);
+}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+
+/* TOPBAR */
+.topbar{
+  height:var(--topbar);background:var(--white);border-bottom:1px solid var(--gray-200);
+  display:flex;align-items:center;gap:16px;padding:0 24px;flex-shrink:0;
+  box-shadow:0 1px 4px rgba(0,0,0,.06);
+}
+.topbar-title{font-size:16px;font-weight:700;color:var(--navy);flex:1}
+.topbar-sub{font-size:12px;color:var(--slate-light);font-weight:400}
+.topbar-actions{display:flex;align-items:center;gap:10px}
+
+/* BTN */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;
+  cursor:pointer;border:none;font-family:var(--font);transition:all .16s;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--blue-mid);color:var(--white)}
+.btn-primary:hover{background:var(--blue);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-outline{background:var(--white);color:var(--slate);border:1.5px solid var(--gray-300)}
+.btn-outline:hover{border-color:var(--blue-mid);color:var(--blue-mid);background:var(--blue-xpale)}
+.btn-danger{background:var(--red-pale);color:var(--red);border:1.5px solid #FECACA}
+.btn-danger:hover{background:var(--red-light);color:var(--white)}
+.btn-sm{padding:5px 12px;font-size:12px;border-radius:6px}
+.btn-ghost{background:transparent;color:var(--slate-light);border:none;padding:6px 10px}
+.btn-ghost:hover{background:var(--gray-100);color:var(--slate)}
+
+/* CONTENT */
+.content{flex:1;overflow-y:auto;padding:24px}
+
+/* PAGES */
+.page{display:none}.page.active{display:block}
+
+/* ─── KPI CARDS ─────────────────────────────────────────────────── */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:24px}
+.kpi-card{
+  background:var(--white);border-radius:var(--radius-lg);padding:18px 20px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+  border-top:4px solid transparent;transition:transform .2s,box-shadow .2s;
+}
+.kpi-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.kpi-card.blue{border-top-color:var(--blue-light)}
+.kpi-card.green{border-top-color:var(--green-light)}
+.kpi-card.amber{border-top-color:var(--amber-light)}
+.kpi-card.teal{border-top-color:var(--teal-light)}
+.kpi-card.navy{border-top-color:var(--blue-mid)}
+.kpi-card.red{border-top-color:var(--red-light)}
+.kpi-label{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--slate-light);margin-bottom:6px}
+.kpi-value{font-size:30px;font-weight:700;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
+.kpi-sub{font-size:11px;color:var(--slate-pale);margin-top:4px}
+.kpi-icon{position:absolute;top:16px;right:16px;font-size:22px;opacity:.18}
+
+/* ─── SECTION HEADERS ───────────────────────────────────────────── */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.section-title{font-size:15px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
+.section-title .dot{width:8px;height:8px;border-radius:50%;background:var(--blue-mid);display:inline-block}
+
+/* ─── GRID LAYOUTS ──────────────────────────────────────────────── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:24px}
+.panel{background:var(--white);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow)}
+
+/* ─── CHART BARS ────────────────────────────────────────────────── */
+.chart-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--gray-100)}
+.chart-row:last-child{border-bottom:none}
+.chart-label{width:160px;flex-shrink:0;font-size:12px;color:var(--gray-700);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart-bar-wrap{flex:1;background:var(--gray-100);border-radius:99px;height:10px;overflow:hidden}
+.chart-bar{height:100%;border-radius:99px;transition:width .8s cubic-bezier(.16,1,.3,1)}
+.chart-count{width:28px;text-align:right;font-size:12px;font-weight:700;color:var(--navy);font-family:var(--mono)}
+.chart-pct{width:40px;text-align:right;font-size:11px;color:var(--slate-pale);font-family:var(--mono)}
+
+/* ─── STATUS BADGE ──────────────────────────────────────────────── */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:99px;font-size:11px;font-weight:600;white-space:nowrap;
+}
+.badge-approved{background:var(--green-pale);color:var(--green)}
+.badge-waiting{background:var(--amber-pale);color:var(--amber)}
+.badge-red{background:var(--red-pale);color:var(--red)}
+
+/* ─── TABLE ─────────────────────────────────────────────────────── */
+.table-wrap{overflow-x:auto;border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;background:var(--white);font-size:13px}
+thead th{
+  background:var(--navy);color:var(--white);font-weight:600;font-size:11px;
+  letter-spacing:.5px;text-transform:uppercase;padding:11px 14px;
+  white-space:nowrap;position:sticky;top:0;z-index:1;
+}
+tbody tr{border-bottom:1px solid var(--gray-100);transition:background .15s}
+tbody tr:hover{background:var(--blue-xpale)}
+tbody td{padding:10px 14px;color:var(--gray-700);vertical-align:middle}
+tbody td.mono{font-family:var(--mono);font-size:12px}
+.table-actions{display:flex;gap:6px}
+
+/* ─── SEARCH/FILTER BAR ─────────────────────────────────────────── */
+.filter-bar{
+  display:flex;align-items:center;gap:10px;
+  background:var(--white);border-radius:var(--radius);padding:10px 14px;
+  box-shadow:var(--shadow);margin-bottom:16px;flex-wrap:wrap;
+}
+.search-wrap{position:relative;flex:1;min-width:200px}
+.search-input{
+  width:100%;padding:8px 10px 8px 34px;border:1.5px solid var(--gray-200);
+  border-radius:8px;font-size:13px;font-family:var(--font);outline:none;
+  transition:border-color .15s;background:var(--gray-50);
+}
+.search-input:focus{border-color:var(--blue-light);background:var(--white)}
+.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--slate-pale);font-size:14px}
+.select-filter{
+  padding:8px 12px;border:1.5px solid var(--gray-200);border-radius:8px;
+  font-size:13px;font-family:var(--font);outline:none;background:var(--gray-50);
+  color:var(--gray-700);cursor:pointer;transition:border-color .15s;
+}
+.select-filter:focus{border-color:var(--blue-light);background:var(--white)}
+.filter-count{font-size:12px;color:var(--slate-pale);white-space:nowrap}
+
+/* ─── MODAL ─────────────────────────────────────────────────────── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(15,23,42,.55);
+  z-index:100;display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(4px);
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--white);border-radius:var(--radius-xl);width:700px;max-width:95vw;
+  max-height:90vh;display:flex;flex-direction:column;box-shadow:var(--shadow-lg);
+  animation:slideUp .25s cubic-bezier(.16,1,.3,1);
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.modal-header{
+  padding:22px 24px 18px;border-bottom:1px solid var(--gray-200);
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+}
+.modal-title{font-size:17px;font-weight:700;color:var(--navy)}
+.modal-body{padding:24px;overflow-y:auto;flex:1}
+.modal-footer{
+  padding:16px 24px;border-top:1px solid var(--gray-200);
+  display:flex;justify-content:flex-end;gap:10px;flex-shrink:0;
+}
+.close-btn{
+  width:30px;height:30px;border-radius:50%;background:var(--gray-100);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  font-size:16px;color:var(--slate);border:none;transition:background .15s;
+}
+.close-btn:hover{background:var(--gray-200)}
+
+/* ─── FORM ──────────────────────────────────────────────────────── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.full{grid-column:1/-1}
+.form-label{font-size:12px;font-weight:600;color:var(--slate);letter-spacing:.3px}
+.form-label .req{color:var(--red-light)}
+.form-input,.form-select,.form-textarea{
+  padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:8px;
+  font-size:13px;font-family:var(--font);outline:none;transition:border-color .15s,box-shadow .15s;
+  background:var(--gray-50);color:var(--gray-900);width:100%;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  border-color:var(--blue-light);background:var(--white);
+  box-shadow:0 0 0 3px rgba(59,130,246,.12);
+}
+.form-textarea{resize:vertical;min-height:72px}
+.form-section{
+  font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  color:var(--blue-mid);padding:16px 0 6px;border-bottom:2px solid var(--blue-pale);
+  grid-column:1/-1;margin-bottom:2px;
+}
+
+/* ─── TOAST ─────────────────────────────────────────────────────── */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:200;display:flex;flex-direction:column;gap:8px}
+.toast{
+  background:var(--white);border-radius:10px;padding:12px 18px;
+  box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:500;border-left:4px solid var(--green-light);
+  animation:toastIn .3s cubic-bezier(.16,1,.3,1);min-width:240px;
+}
+.toast.error{border-left-color:var(--red-light)}
+.toast.warning{border-left-color:var(--amber-light)}
+@keyframes toastIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+
+/* ─── EMPTY STATE ───────────────────────────────────────────────── */
+.empty{text-align:center;padding:60px 20px;color:var(--slate-pale)}
+.empty-icon{font-size:48px;margin-bottom:12px;display:block}
+.empty-text{font-size:14px;font-weight:500;color:var(--slate);margin-bottom:4px}
+.empty-sub{font-size:12px}
+
+/* ─── CONFIRM MODAL ─────────────────────────────────────────────── */
+.confirm-icon{font-size:42px;text-align:center;margin-bottom:12px}
+.confirm-text{font-size:15px;font-weight:600;color:var(--navy);text-align:center;margin-bottom:6px}
+.confirm-sub{font-size:13px;color:var(--slate-light);text-align:center}
+
+/* ─── RESPONSIVE ────────────────────────────────────────────────── */
+@media(max-width:900px){
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .form-group.full{grid-column:1}
+}
+
+/* ─── SCROLLBAR ─────────────────────────────────────────────────── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--gray-300);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--slate-pale)}
+
+/* ─── DETAIL VIEW ───────────────────────────────────────────────── */
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.detail-item{background:var(--gray-50);border-radius:8px;padding:12px 14px}
+.detail-item.full{grid-column:1/-1}
+.detail-key{font-size:11px;font-weight:600;color:var(--slate-light);letter-spacing:.4px;text-transform:uppercase;margin-bottom:4px}
+.detail-val{font-size:13px;font-weight:500;color:var(--gray-900)}
+
+/* ─── MINI DONUT (pure CSS) ─────────────────────────────────────── */
+.donut-wrap{display:flex;align-items:center;gap:18px}
+.donut{width:90px;height:90px;position:relative;flex-shrink:0}
+.donut svg{transform:rotate(-90deg)}
+.donut-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mono)}
+.donut-pct{font-size:18px;font-weight:700;color:var(--navy)}
+.donut-sub{font-size:9px;color:var(--slate-pale);font-family:var(--font)}
+.legend{display:flex;flex-direction:column;gap:6px}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--slate)}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+/* ─── PAGINATION ────────────────────────────────────────────────── */
+.pagination{display:flex;align-items:center;gap:6px;padding:14px 0 0;justify-content:center}
+.page-btn{
+  width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;
+  border:1.5px solid var(--gray-200);background:var(--white);color:var(--slate);
+  transition:all .15s;
+}
+.page-btn.active{background:var(--blue-mid);color:var(--white);border-color:var(--blue-mid)}
+.page-btn:hover:not(.active){background:var(--blue-xpale);border-color:var(--blue-light);color:var(--blue-mid)}
+.page-info{font-size:12px;color:var(--slate-pale);padding:0 6px}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ═══════════════ SIDEBAR ═══════════════ -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <div class="logo-icon">📦</div>
+        <div>
+          <div>ITII Monitor</div>
+          <div class="logo-sub">VOLVO PARTS RETURN</div>
+        </div>
+      </div>
+    </div>
+    <div class="nav">
+      <div class="nav-group-label">Main</div>
+      <div class="nav-item active" onclick="navigate('dashboard')">
+        <span class="icon">📊</span> Dashboard
+      </div>
+      <div class="nav-item" onclick="navigate('data')">
+        <span class="icon">📋</span> Data ITII
+        <span class="nav-badge" id="waitingBadge">1</span>
+      </div>
+      <div class="nav-group-label">Aksi</div>
+      <div class="nav-item" onclick="openAddModal()">
+        <span class="icon">➕</span> Tambah ITII Baru
+      </div>
+      <div class="nav-group-label">Laporan</div>
+      <div class="nav-item" onclick="navigate('report')">
+        <span class="icon">📈</span> Analisis & Laporan
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      v2.0 · 2025–2026 · Volvo
+    </div>
+  </nav>
+
+  <!-- ═══════════════ MAIN ═══════════════ -->
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="pageTitle">Dashboard</div>
+        <div class="topbar-sub" id="pageSubtitle">Ringkasan monitoring ITII</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-outline btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
+        <button class="btn btn-primary btn-sm" onclick="openAddModal()">＋ Tambah ITII</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ══════ PAGE: DASHBOARD ══════ -->
+      <div class="page active" id="page-dashboard">
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="grid-2">
+          <!-- Case Type Chart -->
+          <div class="panel">
+            <div class="section-header">
+              <div class="section-title"><span class="dot"></span> Case Type</div>
+            </div>
+            <div id="caseChart"></div>
+          </div>
+          <!-- Status Donut -->
+          <div class="panel">
+            <div class="section-header">
+              <div class="section-title"><span class="dot" style="background:var(--green-light)"></span> Status Approval</div>
+            </div>
+            <div class="donut-wrap" style="margin-top:12px" id="statusDonut"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Dealer Chart -->
+          <div class="panel">
+            <div class="section-header">
+              <div class="section-title"><span class="dot" style="background:var(--teal-light)"></span> Top Dealer</div>
+            </div>
+            <div id="dealerChart"></div>
+          </div>
+          <!-- Monthly Trend -->
+          <div class="panel">
+            <div class="section-header">
+              <div class="section-title"><span class="dot" style="background:var(--amber-light)"></span> Trend Bulanan</div>
+            </div>
+            <div id="monthlyChart"></div>
+          </div>
+        </div>
+
+        <!-- Recent -->
+        <div class="panel" style="margin-bottom:0">
+          <div class="section-header">
+            <div class="section-title"><span class="dot" style="background:var(--slate-pale)"></span> 10 Entri Terakhir</div>
+          </div>
+          <div class="table-wrap" style="margin-top:12px">
+            <table id="recentTable">
+              <thead><tr>
+                <th>Submit Date</th><th>ITII Code</th><th>ITII No</th>
+                <th>Case</th><th>Dealer</th><th>Status</th><th>Aksi</th>
+              </tr></thead>
+              <tbody id="recentBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════ PAGE: DATA ══════ -->
+      <div class="page" id="page-data">
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="searchInput" placeholder="Cari ITII number, dealer, DSR..." oninput="renderDataTable()"/>
+          </div>
+          <select class="select-filter" id="filterCase" onchange="renderDataTable()">
+            <option value="">Semua Case</option>
+            <option>Part Damaged</option>
+            <option>Under Delivery</option>
+            <option>Wrong Part Delivery</option>
+            <option>Mistake By Volvo</option>
+            <option>Faulty Price invoiced</option>
+          </select>
+          <select class="select-filter" id="filterStatus" onchange="renderDataTable()">
+            <option value="">Semua Status</option>
+            <option value="✅Approved by Volvo">Approved</option>
+            <option value="⏳Waiting">Waiting</option>
+          </select>
+          <select class="select-filter" id="filterYear" onchange="renderDataTable()">
+            <option value="">Semua Tahun</option>
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" onclick="clearFilters()">✕ Reset</button>
+          <span class="filter-count" id="filterCount"></span>
+        </div>
+        <div class="table-wrap">
+          <table id="dataTable">
+            <thead><tr>
+              <th>#</th><th>Submit Date</th><th>ITII Code</th><th>ITII No</th>
+              <th>Case Type</th><th>Dealer</th><th>DSR Ref</th>
+              <th>Debit Note</th><th>Status</th><th>Aksi</th>
+            </tr></thead>
+            <tbody id="dataBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+
+      <!-- ══════ PAGE: REPORT ══════ -->
+      <div class="page" id="page-report">
+        <div class="grid-3" id="reportKpi"></div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="section-header"><div class="section-title"><span class="dot"></span>Case Type Distribution</div></div>
+            <div id="reportCase"></div>
+          </div>
+          <div class="panel">
+            <div class="section-header"><div class="section-title"><span class="dot" style="background:var(--teal-light)"></span>Dealer Ranking</div></div>
+            <div id="reportDealer"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="section-header"><div class="section-title"><span class="dot" style="background:var(--amber-light)"></span>Trend Bulanan (Feb 2025 – Mar 2026)</div></div>
+          <div id="reportMonthly" style="margin-top:8px"></div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ══════ MODALS ══════ -->
+<!-- Add/Edit Modal -->
+<div class="modal-overlay" id="formModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Tambah ITII Baru</div>
+      <button class="close-btn" onclick="closeModal('formModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid" id="formGrid"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('formModal')">Batal</button>
+      <button class="btn btn-primary" onclick="saveRecord()">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Detail ITII</div>
+      <button class="close-btn" onclick="closeModal('detailModal')">✕</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('detailModal')">Tutup</button>
+      <button class="btn btn-primary" id="detailEditBtn">✏️ Edit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete Modal -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-header">
+      <div class="modal-title">Konfirmasi Hapus</div>
+      <button class="close-btn" onclick="closeModal('confirmModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="confirm-icon">🗑️</div>
+      <div class="confirm-text">Hapus data ini?</div>
+      <div class="confirm-sub">Data yang dihapus tidak bisa dipulihkan.</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('confirmModal')">Batal</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// DATA  (seeded from ITII_Monitoring.xlsx)
+// ═══════════════════════════════════════════════════
+let records = [
+  {id:1,submitDate:'2025-02-17',itiiCode:'ITII-25001',itiiNumber:'2003038',itiiDate:'2025-01-06',poReturn:'PO-250001842',reffInvoice:'2343935',dealerNo:'379002',reffDSR:'DSRVT-24061',caseType:'Part Damaged',reffFP:'010.011-24.10632399',debitNote:'CNV-250000048',nrfp:'RET12500003952651',taxSubmit:'28.02.2025',spSubmit:'28.02.2025',status:'✅Approved by Volvo'},
+  {id:2,submitDate:'2025-02-17',itiiCode:'ITII-25001',itiiNumber:'2003036',itiiDate:'2025-01-05',poReturn:'PO-250001840',reffInvoice:'2335424',dealerNo:'379007',reffDSR:'DSRVT-24051',caseType:'Part Damaged',reffFP:'010.008-24.52107954',debitNote:'CNV-250000049',nrfp:'RET12500003952697',taxSubmit:'28.02.2025',spSubmit:'28.02.2025',status:'✅Approved by Volvo'},
+  {id:3,submitDate:'2025-02-17',itiiCode:'ITII-25001',itiiNumber:'2003055',itiiDate:'2025-01-22',poReturn:'PO-250001843',reffInvoice:'2345160',dealerNo:'379017',reffDSR:'DSRVT-25001',caseType:'Part Damaged',reffFP:'010.011-24.10633584',debitNote:'CNV-250000050',nrfp:'RET12500003952770',taxSubmit:'28.02.2025',spSubmit:'28.02.2025',status:'✅Approved by Volvo'},
+  {id:4,submitDate:'2025-02-17',itiiCode:'ITII-25001',itiiNumber:'2003054',itiiDate:'2025-01-22',poReturn:'PO-250001838',reffInvoice:'2335392',dealerNo:'379002',reffDSR:'DSRVT-24045',caseType:'Part Damaged',reffFP:'010.008-24.52107837',debitNote:'CNV-250000051',nrfp:'RET12500003952899',taxSubmit:'28.02.2025',spSubmit:'28.02.2025',status:'✅Approved by Volvo'},
+  {id:5,submitDate:'2025-03-10',itiiCode:'ITII-25002',itiiNumber:'2003071',itiiDate:'2025-02-24',poReturn:'PO-250004755',reffInvoice:'2347991',dealerNo:'379006',reffDSR:'DSRVT-25004',caseType:'Under Delivery',reffFP:'04002500030829942',debitNote:'CNV-250000054',nrfp:'RET042500004176444',taxSubmit:'25.03.2025',spSubmit:'25.03.2025',status:'✅Approved by Volvo'},
+  {id:6,submitDate:'2025-03-10',itiiCode:'ITII-25002',itiiNumber:'2003069',itiiDate:'2025-02-21',poReturn:'PO-250004752',reffInvoice:'2346286',dealerNo:'379017',reffDSR:'DSRVT-25002',caseType:'Part Damaged',reffFP:'04002500004320190',debitNote:'CNV-250000055',nrfp:'RET042500004106838',taxSubmit:'20.03.2025',spSubmit:'20.03.2025',status:'✅Approved by Volvo'},
+  {id:7,submitDate:'2025-03-10',itiiCode:'ITII-25002',itiiNumber:'2003070',itiiDate:'2025-02-21',poReturn:'PO-250004754',reffInvoice:'2346737',dealerNo:'379017',reffDSR:'DSRVT-25003',caseType:'Part Damaged',reffFP:'04002500006190671',debitNote:'CNV-250000056',nrfp:'RET042500004098320',taxSubmit:'20.03.2025',spSubmit:'20.03.2025',status:'✅Approved by Volvo'},
+  {id:8,submitDate:'2025-04-14',itiiCode:'ITII-25003',itiiNumber:'2003100',itiiDate:'2025-04-13',poReturn:'PO-250007019',reffInvoice:'2347749',dealerNo:'379005',reffDSR:'DSRVT-25006',caseType:'Part Damaged',reffFP:'04002500025444708',debitNote:'CNV-250000205',nrfp:'RET042500005120598',taxSubmit:'28.04.2025',spSubmit:'28.04.2025',status:'✅Approved by Volvo'},
+  {id:9,submitDate:'2025-04-29',itiiCode:'ITII-25004',itiiNumber:'2003098',itiiDate:'2025-04-06',poReturn:'PO-250008126',reffInvoice:'2349275',dealerNo:'379017',reffDSR:'DSRVT-25005',caseType:'Part Damaged',reffFP:'04002500056217767',debitNote:'CNV-250000206',nrfp:'RET042500005603895',taxSubmit:'05.05.2025',spSubmit:'05.05.2025',status:'✅Approved by Volvo'},
+  {id:10,submitDate:'2025-05-09',itiiCode:'ITII-25005',itiiNumber:'2003108',itiiDate:'2025-05-08',poReturn:'PO-250008846',reffInvoice:'2352109',dealerNo:'379006',reffDSR:'DSRVT-25011',caseType:'Under Delivery',reffFP:'04002500108527786',debitNote:'CNV-250000210',nrfp:'RET042500006783484',taxSubmit:'21.05.2025',spSubmit:'21.05.2025',status:'✅Approved by Volvo'},
+  {id:11,submitDate:'2025-05-09',itiiCode:'ITII-25005',itiiNumber:'2003109',itiiDate:'2025-05-08',poReturn:'PO-250008845',reffInvoice:'2351628',dealerNo:'379007',reffDSR:'DSRVT-25010',caseType:'Wrong Part Delivery',reffFP:'04002500099631692',debitNote:'CNV-250000211',nrfp:'RET042500006783482',taxSubmit:'21.05.2025',spSubmit:'21.05.2025',status:'✅Approved by Volvo'},
+  {id:12,submitDate:'2025-05-09',itiiCode:'ITII-25005',itiiNumber:'2003110',itiiDate:'2025-05-08',poReturn:'PO-250008844',reffInvoice:'2351287',dealerNo:'379020',reffDSR:'DSRVT-25009',caseType:'Mistake By Volvo',reffFP:'04002500092144792',debitNote:'CNV-250000207',nrfp:'RET042500006783483',taxSubmit:'21.05.2025',spSubmit:'21.05.2025',status:'✅Approved by Volvo'},
+  {id:13,submitDate:'2025-05-09',itiiCode:'ITII-25005',itiiNumber:'2003113',itiiDate:'2025-05-08',poReturn:'PO-250008860',reffInvoice:'2352779',dealerNo:'379024',reffDSR:'DSRVT-25012',caseType:'Wrong Part Delivery',reffFP:'04002500115195225',debitNote:'CNV-250000208',nrfp:'RET042500006783481',taxSubmit:'21.05.2025',spSubmit:'21.05.2025',status:'✅Approved by Volvo'},
+  {id:14,submitDate:'2025-05-13',itiiCode:'ITII-25006',itiiNumber:'2003112',itiiDate:'2025-05-09',poReturn:'PO-250009026',reffInvoice:'2351287',dealerNo:'379020',reffDSR:'DSRVT-25009',caseType:'Mistake By Volvo',reffFP:'04002500092144792',debitNote:'CNV-250000209',nrfp:'RET042500006783483',taxSubmit:'21.05.2025',spSubmit:'21.05.2025',status:'✅Approved by Volvo'},
+  {id:15,submitDate:'2025-05-27',itiiCode:'ITII-25007',itiiNumber:'2003121',itiiDate:'2025-05-26',poReturn:'PO-250010183',reffInvoice:'2353082',dealerNo:'379002',reffDSR:'DSRVT-25013',caseType:'Part Damaged',reffFP:'04002500119744942',debitNote:'CNV-250000225',nrfp:'RET042500007699548',taxSubmit:'03.06.2025',spSubmit:'03.06.2025',status:'✅Approved by Volvo'},
+  {id:16,submitDate:'2025-06-25',itiiCode:'ITII-25008',itiiNumber:'2003133',itiiDate:'2025-06-20',poReturn:'PO-250012363',reffInvoice:'2354960',dealerNo:'379017',reffDSR:'DSRVT-25014',caseType:'Part Damaged',reffFP:'04002500152905737',debitNote:'CNV-250000234',nrfp:'RET042500011256574',taxSubmit:'01.07.2025',spSubmit:'01.07.2025',status:'✅Approved by Volvo'},
+  {id:17,submitDate:'2025-07-07',itiiCode:'ITII-25009',itiiNumber:'2003134',itiiDate:'2025-07-01',poReturn:'PO-250012746',reffInvoice:'2356171',dealerNo:'379019',reffDSR:'DSRVT-25018',caseType:'Under Delivery',reffFP:'04002500185288085',debitNote:'CNV-250000237',nrfp:'RET042500022398881',taxSubmit:'02.09.2025',spSubmit:'02.09.2025',status:'✅Approved by Volvo'},
+  {id:18,submitDate:'2025-07-07',itiiCode:'ITII-25010',itiiNumber:'2003137',itiiDate:'2025-07-03',poReturn:'PO-250012804',reffInvoice:'2354902',dealerNo:'379017',reffDSR:'DSRVT-25015',caseType:'Part Damaged',reffFP:'04002500150832303',debitNote:'CNV-250000238',nrfp:'RET042500012292612',taxSubmit:'21.07.2025',spSubmit:'21.07.2025',status:'✅Approved by Volvo'},
+  {id:19,submitDate:'2025-07-07',itiiCode:'ITII-25010',itiiNumber:'2003136',itiiDate:'2025-07-03',poReturn:'PO-250012806',reffInvoice:'2355586',dealerNo:'379002',reffDSR:'DSRVT-25016',caseType:'Part Damaged',reffFP:'04002500165919984',debitNote:'CNV-250000239',nrfp:'RET042500012893945',taxSubmit:'07.08.2025',spSubmit:'07.08.2025',status:'✅Approved by Volvo'},
+  {id:20,submitDate:'2025-07-21',itiiCode:'ITII-25011',itiiNumber:'2003143',itiiDate:'2025-07-15',poReturn:'PO-250014058',reffInvoice:'2354525',dealerNo:'379012',reffDSR:'DSRVT-25017',caseType:'Mistake By Volvo',reffFP:'04002500147281604',debitNote:'CNV-250000247',nrfp:'RET042500015340164',taxSubmit:'07.08.2025',spSubmit:'07.08.2025',status:'✅Approved by Volvo'},
+  {id:21,submitDate:'2025-08-08',itiiCode:'ITII-25012',itiiNumber:'2003144',itiiDate:'2025-08-04',poReturn:'PO-250015228',reffInvoice:'2356783',dealerNo:'379019',reffDSR:'DSRVT-25019',caseType:'Wrong Part Delivery',reffFP:'04002500187054320',debitNote:'CNV-250000293',nrfp:'RET042500019346303',taxSubmit:'20.08.2025',spSubmit:'20.08.2025',status:'✅Approved by Volvo'},
+  {id:22,submitDate:'2025-08-29',itiiCode:'ITII-25013',itiiNumber:'2003148',itiiDate:'2025-08-20',poReturn:'PO-250016664',reffInvoice:'2358655',dealerNo:'379002',reffDSR:'DSRVT-25020',caseType:'Part Damaged',reffFP:'04002500218958899',debitNote:'CNV-250000299',nrfp:'RET042500026411900',taxSubmit:'25.09.2025',spSubmit:'25.09.2025',status:'✅Approved by Volvo'},
+  {id:23,submitDate:'2025-09-25',itiiCode:'ITII-25014',itiiNumber:'2003166',itiiDate:'2025-09-24',poReturn:'PO-250018567',reffInvoice:'2361034',dealerNo:'379019',reffDSR:'DSRVT-25021',caseType:'Mistake By Volvo',reffFP:'04002500260115695',debitNote:'CNV-250000325',nrfp:'',taxSubmit:'',spSubmit:'',status:'✅Approved by Volvo'},
+  {id:24,submitDate:'2025-10-15',itiiCode:'ITII-25015',itiiNumber:'2003170',itiiDate:'2025-10-05',poReturn:'PO-250019915',reffInvoice:'2363446',dealerNo:'379026',reffDSR:'DSRVT-25023',caseType:'Under Delivery',reffFP:'04002500299155881',debitNote:'CNV-250000348',nrfp:'RET042500031913457',taxSubmit:'30.10.2025',spSubmit:'30.10.2025',status:'✅Approved by Volvo'},
+  {id:25,submitDate:'2025-10-17',itiiCode:'ITII-25016',itiiNumber:'2003189',itiiDate:'2025-10-17',poReturn:'PO-250020098',reffInvoice:'2361835',dealerNo:'379024',reffDSR:'DSRVT-25022',caseType:'Under Delivery',reffFP:'04002500268631169',debitNote:'CNV-250000349',nrfp:'RET042500031913463',taxSubmit:'30.10.2025',spSubmit:'30.10.2025',status:'✅Approved by Volvo'},
+  {id:26,submitDate:'2025-10-23',itiiCode:'ITII-25017',itiiNumber:'2003193',itiiDate:'2025-10-23',poReturn:'',reffInvoice:'2348055',dealerNo:'379006',reffDSR:'',caseType:'',reffFP:'',debitNote:'FTI-250000235',nrfp:'',taxSubmit:'23.10.2025',spSubmit:'',status:'✅Approved by Volvo'},
+  {id:27,submitDate:'2025-11-14',itiiCode:'ITII-25018',itiiNumber:'2003202',itiiDate:'2025-11-07',poReturn:'PO-250022034',reffInvoice:'2365268',dealerNo:'379015',reffDSR:'DSRVT-25025',caseType:'Under Delivery',reffFP:'04002500338372500',debitNote:'CNV-250000369',nrfp:'RET042500037907047',taxSubmit:'25.11.2025',spSubmit:'25.11.2025',status:'✅Approved by Volvo'},
+  {id:28,submitDate:'2025-11-20',itiiCode:'ITII-25019',itiiNumber:'2003204',itiiDate:'2025-11-18',poReturn:'PO-250022502',reffInvoice:'2365197',dealerNo:'379002',reffDSR:'DSRVT-25026',caseType:'Part Damaged',reffFP:'04002500334465183',debitNote:'CNV-250000375',nrfp:'RET042500042055648',taxSubmit:'23.12.2025',spSubmit:'23.12.2025',status:'✅Approved by Volvo'},
+  {id:29,submitDate:'2025-11-20',itiiCode:'ITII-25019',itiiNumber:'2003205',itiiDate:'2025-11-18',poReturn:'PO-250022503',reffInvoice:'2366890',dealerNo:'379004',reffDSR:'DSRVT-25028',caseType:'Under Delivery',reffFP:'04002500366892821',debitNote:'CNV-250000376',nrfp:'RET042500042055647',taxSubmit:'23.12.2025',spSubmit:'23.12.2025',status:'✅Approved by Volvo'},
+  {id:30,submitDate:'2025-11-20',itiiCode:'ITII-25020',itiiNumber:'2003208',itiiDate:'2025-11-18',poReturn:'PO-250023512',reffInvoice:'2365904',dealerNo:'379017',reffDSR:'DSRVT-25027',caseType:'Under Delivery',reffFP:'04002500346730353',debitNote:'CNV-250000377',nrfp:'RET042500042055646',taxSubmit:'23.12.2025',spSubmit:'23.12.2025',status:'✅Approved by Volvo'},
+  {id:31,submitDate:'2025-12-12',itiiCode:'ITII-25021',itiiNumber:'2003231',itiiDate:'2025-12-12',poReturn:'PO-250024194',reffInvoice:'2366497',dealerNo:'379019',reffDSR:'DSRVT-25029',caseType:'Part Damaged',reffFP:'04002500357302140',debitNote:'CNV-250000378',nrfp:'RET042500042056197',taxSubmit:'23.12.2025',spSubmit:'23.12.2025',status:'✅Approved by Volvo'},
+  {id:32,submitDate:'2025-12-12',itiiCode:'ITII-25021',itiiNumber:'2003229',itiiDate:'2025-12-09',poReturn:'PO-250024196',reffInvoice:'2368112',dealerNo:'379017',reffDSR:'DSRVT-25032',caseType:'Wrong Part Delivery',reffFP:'04002500390262503',debitNote:'CNV-250000379',nrfp:'RET042500042056199',taxSubmit:'23.12.2025',spSubmit:'23.12.2025',status:'✅Approved by Volvo'},
+  {id:33,submitDate:'2025-12-18',itiiCode:'ITII-25022',itiiNumber:'2003220',itiiDate:'2025-12-05',poReturn:'PO-250024727',reffInvoice:'2368141',dealerNo:'379020',reffDSR:'DSRVT-25031',caseType:'Wrong Part Delivery',reffFP:'04002500390262520',debitNote:'CNV-250000380',nrfp:'RET042500042056196',taxSubmit:'23.12.2025',spSubmit:'23.12.2025',status:'✅Approved by Volvo'},
+  {id:34,submitDate:'2025-12-19',itiiCode:'ITII-25023',itiiNumber:'2003232',itiiDate:'2025-12-12',poReturn:'PO-250024763',reffInvoice:'2368375',dealerNo:'379019',reffDSR:'DSRVT-25033',caseType:'Wrong Part Delivery',reffFP:'04002500395699779',debitNote:'CNV-250000381',nrfp:'RET042500044333609',taxSubmit:'15.01.2026',spSubmit:'15.01.2026',status:'✅Approved by Volvo'},
+  {id:35,submitDate:'2025-12-31',itiiCode:'ITII-25024',itiiNumber:'2003241',itiiDate:'2025-12-31',poReturn:'PO-250025431',reffInvoice:'2367736',dealerNo:'379025',reffDSR:'DSRVT-25030',caseType:'Mistake By Volvo',reffFP:'04002500385781543',debitNote:'CNV-250000385',nrfp:'RET042600003945891',taxSubmit:'15.01.2026',spSubmit:'15.01.2026',status:'✅Approved by Volvo'},
+  {id:36,submitDate:'2026-01-21',itiiCode:'ITII-26001',itiiNumber:'2003261',itiiDate:'2026-01-21',poReturn:'PO-260001092',reffInvoice:'2368100',dealerNo:'379002',reffDSR:'DSRVT-26001',caseType:'Under Delivery',reffFP:'04002500390261862',debitNote:'CNV-260000001',nrfp:'RET042600004121768',taxSubmit:'28.01.2026',spSubmit:'28.01.2026',status:'✅Approved by Volvo'},
+  {id:37,submitDate:'2026-01-28',itiiCode:'ITII-26002',itiiNumber:'2003243',itiiDate:'2026-01-21',poReturn:'PO-260001524',reffInvoice:'2369252',dealerNo:'379019',reffDSR:'DSRVT-25034',caseType:'Wrong Part Delivery',reffFP:'04002500414459781',debitNote:'CNV-260000082',nrfp:'RET042600007417411',taxSubmit:'23.02.2026',spSubmit:'23.02.2026',status:'✅Approved by Volvo'},
+  {id:38,submitDate:'2026-02-13',itiiCode:'ITII-26003',itiiNumber:'2003264',itiiDate:'2026-01-29',poReturn:'PO-260002162',reffInvoice:'2368836',dealerNo:'379007',reffDSR:'DSRVT-25035',caseType:'Mistake By Volvo',reffFP:'04002500406459402',debitNote:'CNV-260000083',nrfp:'RET042600007532808',taxSubmit:'24.02.2026',spSubmit:'24.02.2026',status:'✅Approved by Volvo'},
+  {id:39,submitDate:'2026-02-13',itiiCode:'ITII-26003',itiiNumber:'2003265',itiiDate:'2026-02-02',poReturn:'PO-260002163',reffInvoice:'2371269',dealerNo:'379026',reffDSR:'DSRVT-26002',caseType:'Wrong Part Delivery',reffFP:'04002600008937172',debitNote:'CNV-260000084',nrfp:'RET042600007417410',taxSubmit:'23.02.2026',spSubmit:'23.02.2026',status:'✅Approved by Volvo'},
+  {id:40,submitDate:'2026-02-13',itiiCode:'ITII-26004',itiiNumber:'2003278',itiiDate:'2026-02-10',poReturn:'PO-260002493',reffInvoice:'2371631',dealerNo:'379005',reffDSR:'DSRVT-26005',caseType:'Under Delivery',reffFP:'04002600013566966',debitNote:'CNV-260000085',nrfp:'RET042600007417409',taxSubmit:'23.02.2026',spSubmit:'23.02.2026',status:'✅Approved by Volvo'},
+  {id:41,submitDate:'2026-02-13',itiiCode:'ITII-26005',itiiNumber:'2003279',itiiDate:'2026-02-11',poReturn:'PO-260002521',reffInvoice:'2371379',dealerNo:'379019',reffDSR:'DSRVT-26003',caseType:'Part Damaged',reffFP:'04002600010050766',debitNote:'CNV-260000086',nrfp:'RET042600007417408',taxSubmit:'23.02.2026',spSubmit:'23.02.2026',status:'✅Approved by Volvo'},
+  {id:42,submitDate:'2026-02-13',itiiCode:'ITII-26006',itiiNumber:'2003282',itiiDate:'2026-02-12',poReturn:'',reffInvoice:'2372187',dealerNo:'379024',reffDSR:'DSRVT-26004',caseType:'Faulty Price invoiced',reffFP:'',debitNote:'',nrfp:'',taxSubmit:'',spSubmit:'',status:'✅Approved by Volvo'},
+  {id:43,submitDate:'2026-03-13',itiiCode:'ITII-26007',itiiNumber:'2003283',itiiDate:'2026-02-20',poReturn:'PO-260004604',reffInvoice:'2373055',dealerNo:'379019',reffDSR:'DSRVT-26006',caseType:'Wrong Part Delivery',reffFP:'',debitNote:'',nrfp:'',taxSubmit:'',spSubmit:'',status:'⏳Waiting'},
+];
+let nextId = 44;
+let currentPage = 1;
+const PAGE_SIZE = 15;
+let editingId = null;
+let deleteId = null;
+
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    if(n.textContent.trim().toLowerCase().includes(page==='data'?'data itii':page==='report'?'analisis':page)) n.classList.add('active');
+  });
+  const titles={dashboard:['Dashboard','Ringkasan monitoring ITII'],data:['Data ITII','Semua data submisi ITII'],report:['Analisis & Laporan','Statistik lengkap']};
+  const t=titles[page]||['',''];
+  document.getElementById('pageTitle').textContent=t[0];
+  document.getElementById('pageSubtitle').textContent=t[1];
+  if(page==='dashboard')renderDashboard();
+  if(page==='data'){renderDataTable();currentPage=1;}
+  if(page==='report')renderReport();
+}
+
+// ═══════════════════════════════════════════════════
+// COMPUTED STATS
+// ═══════════════════════════════════════════════════
+function stats(){
+  const total=records.length;
+  const approved=records.filter(r=>r.status==='✅Approved by Volvo').length;
+  const waiting=records.filter(r=>r.status==='⏳Waiting').length;
+  const dealers=[...new Set(records.map(r=>r.dealerNo))].length;
+  const batches=[...new Set(records.map(r=>r.itiiCode))].length;
+  const y2025=records.filter(r=>r.submitDate.startsWith('2025')).length;
+  const y2026=records.filter(r=>r.submitDate.startsWith('2026')).length;
+  const caseMap={};
+  records.forEach(r=>{if(r.caseType)caseMap[r.caseType]=(caseMap[r.caseType]||0)+1});
+  const dealerMap={};
+  records.forEach(r=>{if(r.dealerNo)dealerMap[r.dealerNo]=(dealerMap[r.dealerNo]||0)+1});
+  const monthMap={};
+  records.forEach(r=>{
+    const d=new Date(r.submitDate);
+    const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+    monthMap[key]=(monthMap[key]||0)+1;
+  });
+  return{total,approved,waiting,dealers,batches,y2025,y2026,caseMap,dealerMap,monthMap,rate:total?Math.round(approved/total*1000)/10:0};
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER DASHBOARD
+// ═══════════════════════════════════════════════════
+function renderDashboard(){
+  const s=stats();
+  document.getElementById('waitingBadge').textContent=s.waiting;
+
+  // KPI
+  const kpis=[
+    {label:'Total ITII',val:s.total,icon:'📋',cls:'blue',sub:'Total submisi'},
+    {label:'Approved',val:s.approved,icon:'✅',cls:'green',sub:'Disetujui Volvo'},
+    {label:'Waiting',val:s.waiting,icon:'⏳',cls:'amber',sub:'Menunggu'},
+    {label:'Approval Rate',val:s.rate+'%',icon:'🎯',cls:'teal',sub:'Tingkat approval'},
+    {label:'Active Dealers',val:s.dealers,icon:'🏢',cls:'navy',sub:'Dealer aktif'},
+    {label:'ITII Batches',val:s.batches,icon:'📅',cls:'blue',sub:'Batch unik'},
+  ];
+  document.getElementById('kpiGrid').innerHTML=kpis.map(k=>`
+    <div class="kpi-card ${k.cls}">
+      <div class="kpi-label">${k.label}</div>
+      <div class="kpi-value">${k.val}</div>
+      <div class="kpi-sub">${k.sub}</div>
+      <div class="kpi-icon">${k.icon}</div>
+    </div>`).join('');
+
+  // Case chart
+  const caseColors={'Part Damaged':'#EF4444','Under Delivery':'#F59E0B','Wrong Part Delivery':'#3B82F6','Mistake By Volvo':'#14B8A6','Faulty Price invoiced':'#94A3B8'};
+  const caseMax=Math.max(...Object.values(s.caseMap),1);
+  document.getElementById('caseChart').innerHTML=Object.entries(s.caseMap)
+    .sort((a,b)=>b[1]-a[1])
+    .map(([name,cnt])=>`
+      <div class="chart-row">
+        <div class="chart-label">${name}</div>
+        <div class="chart-bar-wrap"><div class="chart-bar" style="width:${cnt/caseMax*100}%;background:${caseColors[name]||'#64748B'}"></div></div>
+        <div class="chart-count">${cnt}</div>
+        <div class="chart-pct">${Math.round(cnt/s.total*100)}%</div>
+      </div>`).join('');
+
+  // Donut
+  const r=40,circ=2*Math.PI*r,pct=s.total?s.approved/s.total:0;
+  document.getElementById('statusDonut').innerHTML=`
+    <div class="donut">
+      <svg width="90" height="90" viewBox="0 0 90 90">
+        <circle cx="45" cy="45" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="10"/>
+        <circle cx="45" cy="45" r="${r}" fill="none" stroke="#22C55E" stroke-width="10"
+          stroke-dasharray="${circ}" stroke-dashoffset="${circ*(1-pct)}" stroke-linecap="round"/>
+      </svg>
+      <div class="donut-label"><div class="donut-pct">${s.rate}%</div><div class="donut-sub">approved</div></div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#22C55E"></div>✅ Approved: <b>${s.approved}</b></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div>⏳ Waiting: <b>${s.waiting}</b></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#E2E8F0"></div>Total: <b>${s.total}</b></div>
+    </div>`;
+
+  // Dealer chart
+  const dMax=Math.max(...Object.values(s.dealerMap),1);
+  const dColors=['#1E40AF','#0F766E','#15803D','#B45309','#B91C1C','#1E40AF','#0F766E','#15803D','#B45309','#B91C1C','#64748B','#94A3B8','#334155'];
+  const dealerEntries=Object.entries(s.dealerMap).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('dealerChart').innerHTML=dealerEntries.map(([d,cnt],i)=>`
+    <div class="chart-row">
+      <div class="chart-label">Dealer ${d}</div>
+      <div class="chart-bar-wrap"><div class="chart-bar" style="width:${cnt/dMax*100}%;background:${dColors[i%dColors.length]}"></div></div>
+      <div class="chart-count">${cnt}</div>
+      <div class="chart-pct">${Math.round(cnt/s.total*100)}%</div>
+    </div>`).join('');
+
+  // Monthly
+  const monthLabels={'01':'Jan','02':'Feb','03':'Mar','04':'Apr','05':'May','06':'Jun','07':'Jul','08':'Aug','09':'Sep','10':'Oct','11':'Nov','12':'Dec'};
+  const mMax=Math.max(...Object.values(s.monthMap),1);
+  document.getElementById('monthlyChart').innerHTML=Object.entries(s.monthMap)
+    .sort()
+    .map(([key,cnt])=>{
+      const [yr,mo]=key.split('-');
+      return`<div class="chart-row">
+        <div class="chart-label">${monthLabels[mo]} ${yr}</div>
+        <div class="chart-bar-wrap"><div class="chart-bar" style="width:${cnt/mMax*100}%;background:${yr==='2025'?'#3B82F6':'#14B8A6'}"></div></div>
+        <div class="chart-count">${cnt}</div>
+        <div class="chart-pct">${yr}</div>
+      </div>`;}).join('');
+
+  // Recent 10
+  const recent=[...records].sort((a,b)=>new Date(b.submitDate)-new Date(a.submitDate)).slice(0,10);
+  document.getElementById('recentBody').innerHTML=recent.map(r=>`
+    <tr>
+      <td>${fmt(r.submitDate)}</td>
+      <td class="mono">${r.itiiCode}</td>
+      <td class="mono">${r.itiiNumber}</td>
+      <td><span class="badge ${caseBadge(r.caseType)}">${r.caseType||'—'}</span></td>
+      <td class="mono">${r.dealerNo}</td>
+      <td><span class="badge ${r.status==='✅Approved by Volvo'?'badge-approved':'badge-waiting'}">${r.status}</span></td>
+      <td><div class="table-actions">
+        <button class="btn btn-ghost btn-sm" onclick="openDetail(${r.id})">👁</button>
+        <button class="btn btn-ghost btn-sm" onclick="openEdit(${r.id})">✏️</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER DATA TABLE
+// ═══════════════════════════════════════════════════
+function getFiltered(){
+  const q=(document.getElementById('searchInput')?.value||'').toLowerCase();
+  const fc=document.getElementById('filterCase')?.value||'';
+  const fs=document.getElementById('filterStatus')?.value||'';
+  const fy=document.getElementById('filterYear')?.value||'';
+  return records.filter(r=>{
+    const hay=[r.itiiCode,r.itiiNumber,r.dealerNo,r.reffDSR,r.caseType,r.debitNote,r.nrfp].join(' ').toLowerCase();
+    if(q&&!hay.includes(q))return false;
+    if(fc&&r.caseType!==fc)return false;
+    if(fs&&r.status!==fs)return false;
+    if(fy&&!r.submitDate.startsWith(fy))return false;
+    return true;
+  });
+}
+
+function renderDataTable(){
+  const filtered=getFiltered();
+  const total=filtered.length;
+  const pages=Math.ceil(total/PAGE_SIZE)||1;
+  if(currentPage>pages)currentPage=1;
+  const slice=filtered.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE);
+
+  document.getElementById('filterCount').textContent=`${total} dari ${records.length} data`;
+
+  document.getElementById('dataBody').innerHTML=slice.map((r,i)=>`
+    <tr>
+      <td>${(currentPage-1)*PAGE_SIZE+i+1}</td>
+      <td>${fmt(r.submitDate)}</td>
+      <td class="mono">${r.itiiCode}</td>
+      <td class="mono">${r.itiiNumber}</td>
+      <td><span class="badge ${caseBadge(r.caseType)}">${r.caseType||'—'}</span></td>
+      <td class="mono">${r.dealerNo}</td>
+      <td class="mono" style="font-size:11px">${r.reffDSR||'—'}</td>
+      <td class="mono" style="font-size:11px">${r.debitNote||'—'}</td>
+      <td><span class="badge ${r.status==='✅Approved by Volvo'?'badge-approved':'badge-waiting'}">${r.status}</span></td>
+      <td><div class="table-actions">
+        <button class="btn btn-ghost btn-sm" onclick="openDetail(${r.id})" title="Detail">👁</button>
+        <button class="btn btn-ghost btn-sm" onclick="openEdit(${r.id})" title="Edit">✏️</button>
+        <button class="btn btn-ghost btn-sm" onclick="confirmDelete(${r.id})" title="Hapus" style="color:var(--red)">🗑</button>
+      </div></td>
+    </tr>`).join('') || `<tr><td colspan="10"><div class="empty"><span class="empty-icon">🔍</span><div class="empty-text">Tidak ada data ditemukan</div><div class="empty-sub">Coba ubah filter</div></div></td></tr>`;
+
+  // Pagination
+  let pg='';
+  if(pages>1){
+    pg+=`<button class="page-btn" onclick="gotoPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
+    for(let p=1;p<=pages;p++){
+      if(p===1||p===pages||Math.abs(p-currentPage)<=1)
+        pg+=`<button class="page-btn ${p===currentPage?'active':''}" onclick="gotoPage(${p})">${p}</button>`;
+      else if(Math.abs(p-currentPage)===2)pg+=`<span class="page-info">…</span>`;
+    }
+    pg+=`<button class="page-btn" onclick="gotoPage(${currentPage+1})" ${currentPage===pages?'disabled':''}>›</button>`;
+    pg+=`<span class="page-info">${(currentPage-1)*PAGE_SIZE+1}–${Math.min(currentPage*PAGE_SIZE,total)} dari ${total}</span>`;
+  }
+  document.getElementById('pagination').innerHTML=pg;
+}
+
+function gotoPage(p){const filtered=getFiltered();const pages=Math.ceil(filtered.length/PAGE_SIZE)||1;currentPage=Math.max(1,Math.min(p,pages));renderDataTable();}
+function clearFilters(){document.getElementById('searchInput').value='';document.getElementById('filterCase').value='';document.getElementById('filterStatus').value='';document.getElementById('filterYear').value='';currentPage=1;renderDataTable();}
+
+// ═══════════════════════════════════════════════════
+// RENDER REPORT
+// ═══════════════════════════════════════════════════
+function renderReport(){
+  const s=stats();
+  document.getElementById('reportKpi').innerHTML=[
+    {l:'Total ITII',v:s.total,c:'blue',i:'📋'},{l:'2025 Submissions',v:s.y2025,c:'blue',i:'📅'},
+    {l:'2026 Submissions',v:s.y2026,c:'teal',i:'📅'},{l:'Approved',v:s.approved,c:'green',i:'✅'},
+    {l:'Waiting',v:s.waiting,c:'amber',i:'⏳'},{l:'Approval Rate',v:s.rate+'%',c:'teal',i:'🎯'},
+  ].map(k=>`<div class="kpi-card ${k.c}"><div class="kpi-label">${k.l}</div><div class="kpi-value">${k.v}</div><div class="kpi-icon">${k.i}</div></div>`).join('');
+
+  const caseColors={'Part Damaged':'#EF4444','Under Delivery':'#F59E0B','Wrong Part Delivery':'#3B82F6','Mistake By Volvo':'#14B8A6','Faulty Price invoiced':'#94A3B8'};
+  const caseMax=Math.max(...Object.values(s.caseMap),1);
+  document.getElementById('reportCase').innerHTML=Object.entries(s.caseMap).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`
+    <div class="chart-row">
+      <div class="chart-label">${n}</div>
+      <div class="chart-bar-wrap"><div class="chart-bar" style="width:${c/caseMax*100}%;background:${caseColors[n]||'#64748B'}"></div></div>
+      <div class="chart-count">${c}</div><div class="chart-pct">${Math.round(c/s.total*100)}%</div>
+    </div>`).join('');
+
+  const dMax=Math.max(...Object.values(s.dealerMap),1);
+  const dc=['#1E40AF','#0F766E','#15803D','#B45309','#B91C1C','#1E40AF','#0F766E','#15803D','#B45309','#B91C1C','#64748B','#94A3B8','#334155'];
+  document.getElementById('reportDealer').innerHTML=Object.entries(s.dealerMap).sort((a,b)=>b[1]-a[1]).map(([d,c],i)=>`
+    <div class="chart-row">
+      <div class="chart-label">Dealer ${d}</div>
+      <div class="chart-bar-wrap"><div class="chart-bar" style="width:${c/dMax*100}%;background:${dc[i%dc.length]}"></div></div>
+      <div class="chart-count">${c}</div><div class="chart-pct">${Math.round(c/s.total*100)}%</div>
+    </div>`).join('');
+
+  const ml={'01':'Jan','02':'Feb','03':'Mar','04':'Apr','05':'May','06':'Jun','07':'Jul','08':'Aug','09':'Sep','10':'Oct','11':'Nov','12':'Dec'};
+  const mMax=Math.max(...Object.values(s.monthMap),1);
+  document.getElementById('reportMonthly').innerHTML=Object.entries(s.monthMap).sort().map(([k,c])=>{
+    const[yr,mo]=k.split('-');
+    return`<div class="chart-row">
+      <div class="chart-label">${ml[mo]} ${yr}</div>
+      <div class="chart-bar-wrap"><div class="chart-bar" style="width:${c/mMax*100}%;background:${yr==='2025'?'#3B82F6':'#14B8A6'}"></div></div>
+      <div class="chart-count">${c}</div><div class="chart-pct">${yr}</div>
+    </div>`;}).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// FORM  (Add / Edit)
+// ═══════════════════════════════════════════════════
+const FIELDS=[
+  {id:'submitDate',label:'Submit Date',type:'date',req:true},
+  {id:'itiiCode',label:'ITII Code',type:'text',placeholder:'ITII-26007',req:true},
+  {id:'itiiNumber',label:'ITII Number',type:'text',placeholder:'2003283',req:true},
+  {id:'itiiDate',label:'ITII Date',type:'date',req:true},
+  {id:'poReturn',label:'PO Return',type:'text',placeholder:'PO-260004604'},
+  {id:'reffInvoice',label:'Reff Invoice',type:'text',placeholder:'2373055'},
+  {id:'dealerNo',label:'Dealer No',type:'text',placeholder:'379019',req:true},
+  {id:'reffDSR',label:'Reff DSR',type:'text',placeholder:'DSRVT-26006'},
+  {id:'caseType',label:'Case Type',type:'select',options:['Part Damaged','Under Delivery','Wrong Part Delivery','Mistake By Volvo','Faulty Price invoiced'],req:true},
+  {id:'status',label:'Status',type:'select',options:['✅Approved by Volvo','⏳Waiting'],req:true},
+  {id:'reffFP',label:'Reff FP (AP Case)',type:'text',placeholder:'04002600...'},
+  {id:'debitNote',label:'Debit Note (CNV)',type:'text',placeholder:'CNV-260000...'},
+  {id:'nrfp',label:'NRFP',type:'text',placeholder:'RET04...'},
+  {id:'taxSubmit',label:'Tax Submit Date',type:'text',placeholder:'23.02.2026'},
+  {id:'spSubmit',label:'Sharepoint Submit',type:'text',placeholder:'23.02.2026'},
+];
+
+function buildForm(data={}){
+  return`<div class="form-grid">
+    <div class="form-section">📦 Data Utama</div>
+    ${FIELDS.slice(0,10).map(f=>`
+      <div class="form-group${f.id==='reffFP'?'':''}">`+buildField(f,data)+`</div>`).join('')}
+    <div class="form-section">📋 Referensi</div>
+    ${FIELDS.slice(10).map(f=>`<div class="form-group">`+buildField(f,data)+`</div>`).join('')}
+  </div>`;
+}
+
+function buildField(f,data){
+  const val=data[f.id]||'';
+  if(f.type==='select')return`
+    <label class="form-label">${f.label} ${f.req?'<span class="req">*</span>':''}</label>
+    <select class="form-select" id="field_${f.id}">
+      ${!f.req?'<option value="">— Pilih —</option>':''}
+      ${f.options.map(o=>`<option value="${o}" ${o===val?'selected':''}>${o}</option>`).join('')}
+    </select>`;
+  return`
+    <label class="form-label">${f.label} ${f.req?'<span class="req">*</span>':''}</label>
+    <input class="form-input" type="${f.type}" id="field_${f.id}" value="${val}" placeholder="${f.placeholder||''}"/>`;
+}
+
+function openAddModal(){
+  editingId=null;
+  document.getElementById('modalTitle').textContent='➕ Tambah ITII Baru';
+  document.getElementById('formGrid').innerHTML=buildForm({status:'⏳Waiting'});
+  document.getElementById('formModal').classList.add('open');
+}
+
+function openEdit(id){
+  editingId=id;
+  const r=records.find(x=>x.id===id);
+  document.getElementById('modalTitle').textContent='✏️ Edit Data ITII';
+  document.getElementById('formGrid').innerHTML=buildForm(r);
+  closeModal('detailModal');
+  document.getElementById('formModal').classList.add('open');
+}
+
+function saveRecord(){
+  const get=id=>document.getElementById('field_'+id)?.value||'';
+  const req=['submitDate','itiiCode','itiiNumber','itiiDate','dealerNo','caseType','status'];
+  for(const f of req){if(!get(f)){showToast('Lengkapi field wajib: '+f,'error');return;}}
+
+  const obj={};
+  FIELDS.forEach(f=>obj[f.id]=get(f.id));
+
+  if(editingId){
+    const idx=records.findIndex(r=>r.id===editingId);
+    records[idx]={...records[idx],...obj};
+    showToast('Data berhasil diperbarui ✅');
+  }else{
+    records.push({id:nextId++,...obj});
+    showToast('ITII baru berhasil ditambahkan ✅');
+  }
+  closeModal('formModal');
+  renderDashboard();
+  if(document.getElementById('page-data').classList.contains('active'))renderDataTable();
+}
+
+// ═══════════════════════════════════════════════════
+// DETAIL VIEW
+// ═══════════════════════════════════════════════════
+function openDetail(id){
+  const r=records.find(x=>x.id===id);
+  document.getElementById('detailBody').innerHTML=`
+    <div class="detail-grid">
+      <div class="detail-item"><div class="detail-key">ITII Code</div><div class="detail-val">${r.itiiCode}</div></div>
+      <div class="detail-item"><div class="detail-key">ITII Number</div><div class="detail-val">${r.itiiNumber}</div></div>
+      <div class="detail-item"><div class="detail-key">Submit Date</div><div class="detail-val">${fmt(r.submitDate)}</div></div>
+      <div class="detail-item"><div class="detail-key">ITII Date</div><div class="detail-val">${fmt(r.itiiDate)}</div></div>
+      <div class="detail-item"><div class="detail-key">Case Type</div><div class="detail-val"><span class="badge ${caseBadge(r.caseType)}">${r.caseType||'—'}</span></div></div>
+      <div class="detail-item"><div class="detail-key">Status</div><div class="detail-val"><span class="badge ${r.status==='✅Approved by Volvo'?'badge-approved':'badge-waiting'}">${r.status}</span></div></div>
+      <div class="detail-item"><div class="detail-key">Dealer No</div><div class="detail-val">${r.dealerNo}</div></div>
+      <div class="detail-item"><div class="detail-key">PO Return</div><div class="detail-val">${r.poReturn||'—'}</div></div>
+      <div class="detail-item"><div class="detail-key">Reff Invoice</div><div class="detail-val">${r.reffInvoice||'—'}</div></div>
+      <div class="detail-item"><div class="detail-key">Reff DSR</div><div class="detail-val">${r.reffDSR||'—'}</div></div>
+      <div class="detail-item full"><div class="detail-key">AP/FP Case</div><div class="detail-val">${r.reffFP||'—'}</div></div>
+      <div class="detail-item"><div class="detail-key">Debit Note</div><div class="detail-val">${r.debitNote||'—'}</div></div>
+      <div class="detail-item"><div class="detail-key">NRFP</div><div class="detail-val">${r.nrfp||'—'}</div></div>
+      <div class="detail-item"><div class="detail-key">Tax Submit</div><div class="detail-val">${r.taxSubmit||'—'}</div></div>
+      <div class="detail-item"><div class="detail-key">Sharepoint</div><div class="detail-val">${r.spSubmit||'—'}</div></div>
+    </div>`;
+  document.getElementById('detailEditBtn').onclick=()=>openEdit(id);
+  document.getElementById('detailModal').classList.add('open');
+}
+
+// ═══════════════════════════════════════════════════
+// DELETE
+// ═══════════════════════════════════════════════════
+function confirmDelete(id){
+  deleteId=id;
+  document.getElementById('confirmModal').classList.add('open');
+  document.getElementById('confirmDeleteBtn').onclick=()=>{
+    records=records.filter(r=>r.id!==deleteId);
+    closeModal('confirmModal');
+    showToast('Data berhasil dihapus','warning');
+    renderDataTable();renderDashboard();
+  };
+}
+
+// ═══════════════════════════════════════════════════
+// EXPORT CSV
+// ═══════════════════════════════════════════════════
+function exportCSV(){
+  const headers=['Submit Date','ITII Code','ITII Number','ITII Date','PO Return','Reff Invoice','Dealer No','Reff DSR','Case Type','Reff FP','Debit Note','NRFP','Tax Submit','SP Submit','Status'];
+  const rows=records.map(r=>[r.submitDate,r.itiiCode,r.itiiNumber,r.itiiDate,r.poReturn,r.reffInvoice,r.dealerNo,r.reffDSR,r.caseType,r.reffFP,r.debitNote,r.nrfp,r.taxSubmit,r.spSubmit,r.status].map(v=>`"${(v||'').replace(/"/g,'""')}"`).join(','));
+  const csv=[headers.join(','),...rows].join('\n');
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download=`ITII_Export_${new Date().toISOString().slice(0,10)}.csv`;a.click();
+  showToast('CSV berhasil diexport ⬇️');
+}
+
+// ═══════════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════════
+function fmt(d){if(!d)return'—';try{const dt=new Date(d);return dt.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});}catch{return d;}}
+function caseBadge(c){const m={'Part Damaged':'badge-red','Under Delivery':'badge-waiting','Wrong Part Delivery':'badge-red','Mistake By Volvo':'badge-waiting','Faulty Price invoiced':'badge-waiting'};return m[c]||'badge-waiting';}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function showToast(msg,type='success'){
+  const c=document.getElementById('toastContainer');
+  const t=document.createElement('div');t.className=`toast ${type}`;
+  const icons={success:'✅',error:'❌',warning:'⚠️'};
+  t.innerHTML=`<span>${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+  c.appendChild(t);setTimeout(()=>t.remove(),3500);
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');}));
+
+// ── Init ───────────────────────────────────────────
+renderDashboard();
+</script>
+</body>
+</html>
